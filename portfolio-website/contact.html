@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of a Computer Engineering student and aspiring software developer.">
+  <title>Contact | My Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">MY<span>PORTFOLIO</span></a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks"><li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="skills.html">Skills</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="education.html">Education</a></li>
+<li><a href="contact.html" aria-current="page">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main>
+<section class="page-hero"><div class="container"><p class="eyebrow">Let's connect</p><h1>Send me a <span>message.</span></h1><p class="hero-copy">Have a project, question, or opportunity? Fill in the form below and your email application will open with the message prepared for me.</p></div></section>
+<section class="content-section"><div class="container"><div class="content-card"><form class="contact-form" id="contactForm">
+<div class="form-row"><div><label for="visitorName">Your name</label><input id="visitorName" name="name" autocomplete="name" required></div><div><label for="visitorEmail">Your email</label><input id="visitorEmail" name="email" type="email" autocomplete="email" required></div></div>
+<div><label for="messageSubject">Subject</label><input id="messageSubject" name="subject" required></div>
+<div><label for="visitorMessage">Your message</label><textarea id="visitorMessage" name="message" required></textarea></div>
+<div><button class="button" type="submit">Prepare email</button></div>
+<p class="form-note">When you submit, your device opens its email app with your message ready. You still need to press Send there. The website owner must set their real email address in <code>assets/js/main.js</code>.</p>
+</form></div></div></section></main>
+  <footer><div class="container"><span>© <span id="year"></span> salvator</span><span>Built with HTML, CSS and JavaScript.</span></div></footer>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
