@@ -1,6 +1,3 @@
-// Change this to your real email address before publishing the website.
-const PORTFOLIO_EMAIL = "your.email@example.com";
-
 const menuButton = document.getElementById('menuButton');
 const navLinks = document.getElementById('navLinks');
 if (menuButton && navLinks) {
@@ -20,17 +17,26 @@ if (year) year.textContent = new Date().getFullYear();
 
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
-  contactForm.addEventListener('submit', (event) => {
+  const status = document.getElementById('formStatus');
+  const button = contactForm.querySelector('button[type="submit"]');
+  contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (PORTFOLIO_EMAIL === 'kwizerasalvator16@gmail.com.com') {
-      alert('Website owner: replace your.email@example.com in assets/js/main.js with your real email address first.');
-      return;
+    button.disabled = true;
+    status.textContent = 'Sending...';
+    try {
+      const response = await fetch(contactForm.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(contactForm)
+      });
+      const result = await response.json();
+      if (!result.success) throw new Error(result.message);
+      status.textContent = 'Message sent. Thank you!';
+      contactForm.reset();
+    } catch (error) {
+      status.textContent = 'Sorry, the message was not sent. Please try again.';
+    } finally {
+      button.disabled = false;
     }
-    const name = document.getElementById('visitorName').value.trim();
-    const email = document.getElementById('visitorEmail').value.trim();
-    const subject = document.getElementById('messageSubject').value.trim();
-    const message = document.getElementById('visitorMessage').value.trim();
-    const body = `From: ${name}\nReply email: ${email}\n\n${message}`;
-    window.location.href = `mailto:${PORTFOLIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }

@@ -21,13 +21,15 @@
     </nav>
   </header>
   <main>
-<section class="page-hero"><div class="container"><p class="eyebrow">Let's connect</p><h1>Send me a <span>message.</span></h1><p class="hero-copy">Have a project, question, or opportunity? Fill in the form below and your email application will open with the message prepared for me.</p></div></section>
-<section class="content-section"><div class="container"><div class="content-card"><form class="contact-form" id="contactForm">
+<section class="page-hero"><div class="container"><p class="eyebrow">Let's connect</p><h1>Send me a <span>message.</span></h1><p class="hero-copy">Have a project, question, or opportunity? Send me a message below.</p></div></section>
+<section class="content-section"><div class="container"><div class="content-card"><form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="472af078-9f85-4dfc-b56a-69c1648cd38a">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <div class="form-row"><div><label for="visitorName">Your name</label><input id="visitorName" name="name" autocomplete="name" required></div><div><label for="visitorEmail">Your email</label><input id="visitorEmail" name="email" type="email" autocomplete="email" required></div></div>
 <div><label for="messageSubject">Subject</label><input id="messageSubject" name="subject" required></div>
 <div><label for="visitorMessage">Your message</label><textarea id="visitorMessage" name="message" required></textarea></div>
-<div><button class="button" type="submit">Prepare email</button></div>
-<p class="form-note">When you submit, your device opens its email app with your message ready. You still need to press Send there. The website owner must set their real email address in <code>assets/js/main.js</code>.</p>
+<div><button class="button" type="submit">Send message</button></div>
+<p class="form-note" id="formStatus" role="status"></p>
 </form></div></div></section></main>
   <footer><div class="container"><span>© <span id="year"></span> salvator</span><span>Built with HTML, CSS and JavaScript.</span></div></footer>
   <script src="assets/js/main.js"></script>
