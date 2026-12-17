@@ -40,3 +40,25 @@ if (contactForm) {
     }
   });
 }
+// Profile photo with click to zoom
+const brand = document.querySelector('.brand');
+if (brand) {
+  const group = document.createElement('div');
+  group.className = 'brand-group';
+  brand.before(group);
+
+  const avatar = document.createElement('button');
+  avatar.type = 'button';
+  avatar.className = 'avatar-button';
+  avatar.setAttribute('aria-label', 'Enlarge profile photo');
+  avatar.innerHTML = '<img src="assets/profile.jpg" alt="Salvator">';
+  group.append(avatar, brand);
+
+  const zoom = document.createElement('dialog');
+  zoom.className = 'photo-zoom';
+  zoom.innerHTML = '<img src="assets/profile.jpg" alt="Salvator">';
+  document.body.append(zoom);
+
+  avatar.addEventListener('click', () => zoom.showModal());
+  zoom.addEventListener('click', () => zoom.close());
+}
