@@ -51,12 +51,12 @@ if (brand) {
   avatar.type = 'button';
   avatar.className = 'avatar-button';
   avatar.setAttribute('aria-label', 'Enlarge profile photo');
-  avatar.innerHTML = '<img src="assets/profile.jpg" alt="Salvator">';
+  avatar.innerHTML = '<img src="assets/css/225070444.jpg" alt="Salvator">';
   group.append(avatar, brand);
 
   const zoom = document.createElement('dialog');
   zoom.className = 'photo-zoom';
-  zoom.innerHTML = '<img src="assets/profile.jpg" alt="Salvator">';
+  zoom.innerHTML = '<img src="assets/css/225070444.jpg" alt="Salvator">';
   document.body.append(zoom);
 
   avatar.addEventListener('click', () => zoom.showModal());
